@@ -65,14 +65,14 @@ class TicTacToeGameTest {
     @Test
     void placeValidCoordinates() {
         game.addX(0, 0);
-        game.addO(0, 1);
-        game.addX(0, 2);
         game.addO(1, 0);
         game.addX(1, 1);
-        game.addO(1, 2);
+        game.addO(2, 2);
+        game.addX(2, 1);
+        game.addO(0, 1);
+        game.addX(1, 2);
+        game.addO(0, 2);
         game.addX(2, 0);
-        game.addO(2, 1);
-        game.addX(2, 2);
     }
 
     @Test
@@ -123,15 +123,15 @@ class TicTacToeGameTest {
     @Test
     void printFullGameBoard() {
         game.addX(0, 0);
-        game.addO(0, 1);
-        game.addX(0, 2);
         game.addO(1, 0);
         game.addX(1, 1);
-        game.addO(1, 2);
+        game.addO(2, 2);
+        game.addX(2, 1);
+        game.addO(0, 1);
+        game.addX(1, 2);
+        game.addO(0, 2);
         game.addX(2, 0);
-        game.addO(2, 1);
-        game.addX(2, 2);
-        assertEquals("xox\noxo\nxox\n", game.printBoard());
+        assertEquals("xox\noxx\noxo\n", game.printBoard());
     }
 
     @Test
@@ -142,19 +142,19 @@ class TicTacToeGameTest {
     @Test
     void isGameActiveWhenTurnCountExceeded() {
         game.addX(0, 0);
-        game.addO(0, 1);
-        game.addX(0, 2);
         game.addO(1, 0);
         game.addX(1, 1);
-        game.addO(1, 2);
+        game.addO(2, 2);
+        game.addX(2, 1);
+        game.addO(0, 1);
+        game.addX(1, 2);
+        game.addO(0, 2);
         game.addX(2, 0);
-        game.addO(2, 1);
-        game.addX(2, 2);
         assertFalse(game.isActive());
     }
 
     @Test
-    void isGameActiveFalseWhenThreeInARowHorizontal() {
+    void isGameActiveFalseWhenThreeInARowHorizontal0thRow() {
         game.addX(0, 0);
         game.addO(2, 2);
         game.addX(1, 0);
@@ -164,12 +164,52 @@ class TicTacToeGameTest {
     }
 
     @Test
-    void isGameActiveFalseWhenThreeInARowVertical() {
+    void isGameActiveFalseWhenThreeInARowHorizontal1stRow() {
+        game.addX(0, 1);
+        game.addO(2, 2);
+        game.addX(1, 1);
+        game.addO(0, 0);
+        game.addX(2, 1);
+        assertFalse(game.isActive());
+    }
+
+    @Test
+    void isGameActiveFalseWhenThreeInARowHorizontal2ndRow() {
+        game.addX(0, 2);
+        game.addO(1, 1);
+        game.addX(1, 2);
+        game.addO(0, 1);
+        game.addX(2, 2);
+        assertFalse(game.isActive());
+    }
+
+    @Test
+    void isGameActiveFalseWhenThreeInOthRowVertical() {
         game.addX(0, 0);
         game.addO(2, 2);
         game.addX(0, 1);
         game.addO(2, 1);
         game.addX(0, 2);
+        assertFalse(game.isActive());
+    }
+
+    @Test
+    void isGameActiveFalseWhenThreeIn1stRowVertical() {
+        game.addX(1, 0);
+        game.addO(2, 2);
+        game.addX(1, 1);
+        game.addO(2, 1);
+        game.addX(1, 2);
+        assertFalse(game.isActive());
+    }
+
+    @Test
+    void isGameActiveFalseWhenThreeIn2ndRowVertical() {
+        game.addX(2, 0);
+        game.addO(1, 0);
+        game.addX(2, 1);
+        game.addO(1, 1);
+        game.addX(2, 2);
         assertFalse(game.isActive());
     }
 
@@ -180,6 +220,17 @@ class TicTacToeGameTest {
         game.addX(1, 1);
         game.addO(0, 2);
         game.addX(2, 2);
+        assertFalse(game.isActive());
+    }
+
+    @Test
+    void isGameActiveFalseWhenThreeInARowDiagonalOtherWay() {
+        game.addX(2, 0);
+        game.addO(0, 1);
+        game.addX(1, 1);
+        game.addO(1, 2);
+        game.addX(0, 2);
+        System.out.println(game.printBoard());
         assertFalse(game.isActive());
     }
 

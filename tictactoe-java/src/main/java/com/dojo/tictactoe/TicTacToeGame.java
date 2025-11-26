@@ -47,15 +47,22 @@ public class TicTacToeGame {
     }
 
     private boolean isThreeInARowVertical() {
-        return board[0][0] != null && board[0][0].equals(board[1][0]) && board[0][0].equals(board[2][0]);
+        for(int i = 0; i < 3; i++)
+            if(board[0][i] != null && board[0][i].equals(board[1][i]) && board[0][i].equals(board[2][i]))
+                return true;
+        return false;
     }
 
     private boolean isThreeInARowHorizontal() {
-        return board[0][0] != null && board[0][0].equals(board[0][1]) && board[0][0].equals(board[0][2]);
+        for(int i = 0; i < 3; i++)
+            if(board[i][0] != null && board[i][0].equals(board[i][1]) && board[i][0].equals(board[i][2]))
+                return true;
+        return false;
     }
 
     private boolean isThreeInARowDiagonal() {
-        return board[0][0] != null && board[0][0].equals(board[1][1]) && board[0][0].equals(board[2][2]);
+        return board[2][0] != null && board[2][0].equals(board[1][1]) && board[2][0].equals(board[0][2])
+                || board[0][0] != null && board[0][0].equals(board[1][1]) && board[0][0].equals(board[2][2]);
     }
 
     public String printBoard() {
